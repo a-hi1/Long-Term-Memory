@@ -1,0 +1,39 @@
+name: ltm
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: ltm_user
+      POSTGRES_PASSWORD: ltm_password
+      POSTGRES_DB: ltm_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://ltm_user:ltm_password@postgres:5432/ltm_db
+    env_file:
+      - backend/.env
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    env_file:
+      - frontend/.env
+
+volumes:
+  postgres_data:

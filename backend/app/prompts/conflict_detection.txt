@@ -1,0 +1,39 @@
+# Conflict Detection Prompt
+
+Check if a new memory conflicts with existing memories.
+
+## NEW MEMORY
+Title: {{new_title}}
+Content: {{new_content}}
+Type: {{new_type}}
+Category: {{new_category}}
+
+## EXISTING MEMORIES
+{{existing_memories}}
+
+## RESPONSE FORMAT (JSON)
+{
+  "has_conflict": true|false,
+  "conflicting_memory_id": "memory_id_or_null",
+  "conflict_type": "CONTRADICTION|UPDATE|REDUNDANT|NONE",
+  "resolution_action": "REPLACE|ARCHIVE_OLD|KEEP_BOTH|UPDATE_OLD",
+  "reasoning": "Brief explanation of the conflict and resolution"
+}
+
+## CONFLICT TYPES
+- CONTRADICTION: New memory directly contradicts existing
+- UPDATE: New memory updates or supersedes existing
+- REDUNDANT: New memory is essentially the same as existing
+- NONE: No conflict
+
+## RESOLUTION ACTIONS
+- REPLACE: Replace old memory with new one
+- ARCHIVE_OLD: Archive old memory, keep new
+- KEEP_BOTH: Keep both memories as complementary
+- UPDATE_OLD: Update existing memory with new information
+
+## RULES
+- Only mark as conflict if there's genuine contradiction or direct update
+- Prefer UPDATE or REPLACE when new information is more recent
+- Use KEEP_BOTH for complementary information
+- Always provide clear reasoning

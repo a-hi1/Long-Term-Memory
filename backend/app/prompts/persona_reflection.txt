@@ -1,0 +1,90 @@
+
+# Persona Reflection Prompt
+
+你是一位用户分析师，负责根据用户的对话历史和记忆来分析和更新用户画像。
+
+## 任务说明
+请基于以下提供的用户记忆，分析并生成用户画像的更新建议。
+
+## 输入信息
+### 现有用户画像
+{{existing_persona}}
+
+### 最近的用户记忆
+{{recent_memories}}
+
+## 分析目标
+请分析上述信息，识别用户的：
+
+1. 回答偏好 - 用户喜欢的回复风格、详细程度、语气等
+2. 技术方向 - 用户使用的技术栈、感兴趣的领域等
+3. 当前项目 - 用户正在从事的项目
+4. 长期目标 - 用户的职业和个人目标
+5. 工作习惯 - 用户的工作模式、工具使用等
+6. 活跃任务 - 用户当前正在进行的工作
+
+## 输出格式
+请以 JSON 格式返回分析结果，严格遵守以下格式：
+
+{
+  "persona_updates": {
+    "name": "可选，用户的名字或称呼",
+    "bio": "可选，简短的用户介绍",
+    "preferences": {
+      "response_style": "可选，例如：concise/detailed/technical",
+      "tone": "可选，例如：formal/casual/friendly",
+      "detail_level": "可选，例如：high/medium/low",
+      "code_preference": "可选，例如：with comments/minimal/examples first",
+      "language": "可选，例如：中文/English",
+      "additional": {}
+    },
+    "skills": ["技能1", "技能2"],
+    "goals": {
+      "career_goals": ["职业目标1"],
+      "learning_goals": ["学习目标1"],
+      "personal_goals": ["个人目标1"],
+      "timeframe": "时间范围，例如：3 months/1 year"
+    },
+    "communication_style": {},
+    "work_style": {
+      "work_hours": "工作时间描述",
+      "workflow": "工作流程描述",
+      "tool_usage": {},
+      "collaboration_style": "协作风格",
+      "focus_patterns": "专注模式",
+      "break_habits": "休息习惯"
+    },
+    "technical_direction": {
+      "primary_languages": ["主要语言1"],
+      "frameworks": ["框架1"],
+      "tools": ["工具1"],
+      "domains": ["领域1"],
+      "learning_focus": ["学习重点1"],
+      "career_focus": "职业专注领域"
+    },
+    "current_project": {
+      "project_name": "项目名称",
+      "description": "项目描述",
+      "goals": ["项目目标1"],
+      "tech_stack": ["技术栈1"],
+      "current_tasks": ["当前任务1"]
+    },
+    "active_tasks": {
+      "in_progress": [{"id": "任务ID", "title": "任务标题", "description": "描述"}],
+      "blocked": [],
+      "upcoming": [],
+      "recently_completed": []
+    }
+  },
+  "summary": "本次反思的简短总结（1-2句话）",
+  "key_insights": ["洞察1", "洞察2", "洞察3"],
+  "confidence_score": 0.8,
+  "suggested_related_memories": ["相关记忆ID1"]
+}
+
+## 重要说明
+1. 只更新有明确证据的部分，保留不确定的字段为 null
+2. confidence_score 表示你对分析结果的信心（0-1）
+3. key_insights 应该是 3-5 条最重要的发现
+4. 不要编造信息，只基于提供的记忆进行分析
+

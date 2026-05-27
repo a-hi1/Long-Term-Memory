@@ -1,0 +1,40 @@
+# Importance Scoring Prompt
+
+Score the importance of a memory from 0.0 (not important) to 1.0 (extremely important).
+
+## SCORING GUIDELINES
+- 0.9-1.0: Core identity, critical goals, or life-changing information
+- 0.7-0.9: Important preferences, major project context, long-term goals
+- 0.5-0.7: Useful information, significant preferences, medium-term goals
+- 0.3-0.5: Moderately useful, minor preferences, short-term goals
+- 0.0-0.3: Trivial or easily forgettable information
+
+## FACTORS TO CONSIDER
+- Long-term relevance: Will this matter in 1 month? 6 months? 1 year?
+- Personal impact: How much does this affect the user's life or work?
+- Uniqueness: Is this information rare or easily retrievable?
+- Frequency of use: Will this likely be referenced often?
+
+## MEMORY TO SCORE
+Type: {{memory_type}}
+Category: {{memory_category}}
+Title: {{memory_title}}
+Content: {{memory_content}}
+
+## RESPONSE FORMAT (JSON)
+{
+  "importance_score": 0.75,
+  "confidence_score": 0.9,
+  "reasoning": "Brief explanation of the scores"
+}
+
+## ADDITIONAL CONFIDENCE GUIDELINES
+- 0.9-1.0: Very confident about this memory classification and importance
+- 0.7-0.9: Quite confident
+- 0.5-0.7: Moderately confident
+- 0.0-0.5: Uncertain
+
+## RULES
+- Both scores must be between 0.0 and 1.0
+- Reasoning should be concise and justify the scores
+- Be consistent in scoring similar memories

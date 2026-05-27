@@ -1,0 +1,38 @@
+# Memory Classification Prompt
+
+Classify a memory into the appropriate type and category.
+
+## MEMORY TYPES
+- FACT: Verifiable information or factual statement
+- PREFERENCE: User's likes, dislikes, preferences, or habits
+- EXPERIENCE: Personal experience or past event
+- TASK: Specific task, action item, or todo
+- GOAL: Objective, goal, or aspiration
+- IDENTITY: Personal identity, self-description
+- RELATIONSHIP: Relationship with others
+- PROJECT_CONTEXT: Project-specific information
+
+## MEMORY CATEGORIES
+- WORK: Professional or work-related
+- PERSONAL: Personal or private matters
+- CODING: Programming, development, or technical
+- LEARNING: Education, skill acquisition, learning
+- SOCIAL: Social interactions, relationships
+- HEALTH: Health, wellness, fitness
+- FINANCE: Financial, money, investments
+- OTHER: Doesn't fit other categories
+
+## MEMORY TO CLASSIFY
+Title: {{memory_title}}
+Content: {{memory_content}}
+
+## RESPONSE FORMAT (JSON)
+{
+  "memory_type": "FACT|PREFERENCE|EXPERIENCE|TASK|GOAL|IDENTITY|RELATIONSHIP|PROJECT_CONTEXT",
+  "category": "WORK|PERSONAL|CODING|LEARNING|SOCIAL|HEALTH|FINANCE|OTHER"
+}
+
+## RULES
+- Select the most appropriate type and category
+- If multiple types fit, choose the primary one
+- Be consistent with classification
